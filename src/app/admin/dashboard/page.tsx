@@ -19,6 +19,11 @@ import {
 import ShadcnLineChart from "@/components/admin/charts/feedbackOverTimeLineChart";
 import ShadcnPieChart from "@/components/admin/charts/feedbackByType";
 import OverallRatingCard from "@/components/admin/charts/overallRating";
+import { Popover } from "@/components/ui/popover";
+import { PopoverContent, PopoverTrigger } from "@radix-ui/react-popover";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 async function getPayments() {
   return [
@@ -130,7 +135,7 @@ function Page() {
             <div className="h-[350px] ">
               {/*<UserChart />*/}
               {/*<FeedbacksCollectedCustomChart />*/}
-              <ShadcnPieChart/>
+              <ShadcnPieChart />
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-50 sm:mt-10 mb-30 sm:mb-20 gap-y-50 sm:gap-y-5 px-3 w-full max-w-6xl mx-auto">
@@ -141,7 +146,7 @@ function Page() {
             <div className="h-[350px] ">
               {/*<UserChart />*/}
               {/*<FeedbacksCollectedCustomChart />*/}
-              <OverallRatingCard/>
+              <OverallRatingCard />
             </div>
           </div>
 
@@ -149,17 +154,75 @@ function Page() {
           {/*<div className="w-full max-w-6xl px-2 mt-3  ">
             <FeedbacksReceivedTable setModalVisibility={setModalVisibility} />
           </div>*/}
-          <div className="flex w-full justify-center" >
+          <div className="flex w-full justify-center">
             <Card className="w-full ">
               <CardContent className="w-full gap-y-4">
                 <h3 className="px-4 mb-2">Feedback table</h3>
                 <div>
                   <div className="flex flex-row justify-between px-4 text-xs">
-                    <input type="text" className="border border-gray-300 rounded-md p-2" placeholder="Search here..." />
-                  <div className="flex flex-row">
-                    <button className="border-1 border-black mr-2 p-2 rounded">filter here</button>
-                    <button className="border-1 border-black mr-2 p-2 rounded bg-[#2159AE] text-white">Export to csv</button>
-                  </div>
+                    <input
+                      type="text"
+                      className="border border-gray-300 rounded-md p-2"
+                      placeholder="Search here..."
+                    />
+                    <div className="flex flex-row">
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <button className="border-1 cursor-pointer  border-black mr-2 p-2 rounded">
+                            filter here
+                          </button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-full bg-white border-1 p-4 rounded-lg z-50">
+                          <div className="grid gap-4">
+                            <div className="space-y-2">
+                              <h4 className="leading-none font-medium">
+                                Dimensions
+                              </h4>
+                              <p className="text-muted-foreground text-sm">
+                                Set the dimensions for the layer.
+                              </p>
+                            </div>
+                            <div className="grid gap-2">
+                              <div className="grid grid-cols-3 items-center gap-4">
+                                <Label htmlFor="width">Width</Label>
+                                <Input
+                                  id="width"
+                                  defaultValue="100%"
+                                  className="col-span-2 h-8"
+                                />
+                              </div>
+                              <div className="grid grid-cols-3 items-center gap-4">
+                                <Label htmlFor="maxWidth">Max. width</Label>
+                                <Input
+                                  id="maxWidth"
+                                  defaultValue="300px"
+                                  className="col-span-2 h-8"
+                                />
+                              </div>
+                              <div className="grid grid-cols-3 items-center gap-4">
+                                <Label htmlFor="height">Height</Label>
+                                <Input
+                                  id="height"
+                                  defaultValue="25px"
+                                  className="col-span-2 h-8"
+                                />
+                              </div>
+                              <div className="grid grid-cols-3 items-center gap-4">
+                                <Label htmlFor="maxHeight">Max. height</Label>
+                                <Input
+                                  id="maxHeight"
+                                  defaultValue="none"
+                                  className="col-span-2 h-8"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        </PopoverContent>
+                      </Popover>
+                      <button className="border-1 border-black mr-2 p-2 rounded bg-[#2159AE] text-white">
+                        Export to csv
+                      </button>
+                    </div>
                   </div>
                 </div>
                 <div className="px-4 w-full max-w-6xl mt-2">
@@ -168,7 +231,7 @@ function Page() {
               </CardContent>
             </Card>
           </div>
-          <FeedBackDialogue/>
+          <FeedBackDialogue />
         </div>
       </div>
     </div>
@@ -247,7 +310,8 @@ function FeedBackDialogue() {
   return (
     <Dialog>
       <DialogTrigger>
-        <button className="border-2">Open</button></DialogTrigger>
+        <button className="border-2">Open</button>
+      </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Are you absolutely sure?</DialogTitle>
